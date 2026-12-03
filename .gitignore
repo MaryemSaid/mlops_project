@@ -1,0 +1,13 @@
+# Environnement Python
+venv/
+__pycache__/
+*.py[cod]
+
+# Tests
+.pytest_cache/
+
+# Fichiers système
+.DS_Store
+
+# Logs
+*.log
