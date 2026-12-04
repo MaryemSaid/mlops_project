@@ -48,3 +48,15 @@ def save_model(model):
 
 def load_model():
     return joblib.load('model.joblib')
+def load_scaler():
+    return joblib.load('scaler.joblib')
+
+
+def predict(model, scaler, features):
+    features_scaled = scaler.transform(
+        np.array(features).reshape(1, -1)
+    )
+
+    prediction = model.predict(features_scaled)
+
+    return int(prediction[0])

@@ -55,7 +55,24 @@ def evaluate_model_task(model, x_test, y_test):
     print("Evaluation du modele...")
     evaluate_model(model, x_test, y_test)
 
+@task(name="start-api")
+def start_api_task():
+    print("Demarrage de l'API FastAPI...")
 
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "uvicorn",
+            "app:app",
+            "--reload",
+            "--host",
+            "0.0.0.0",
+            "--port",
+            "8000"
+        ],
+        check=True
+    )
 # ============================
 # 2. DEFINITION DES FLOWS
 # ============================
